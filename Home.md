@@ -8,7 +8,7 @@ Phinch 2.0 is a standalone desktop App compatible with Mac OS X, Windows, and Li
 ### Using Phinch
 
 * [[Quick Start Guide|Quick Start]] - how to prepare your data
-* [[Visualization Gallery|Visualization Gallery]] - example screenshots
+* [[Visualization Gallery|Visualization Gallery]] - guide to Phinch 2.0 visual features
 * [[Tutorials|Tutorials]] - use case examples using community Flagship Datasets
 * [[Format|Format]] - Guide for formatting your sample metadata before embedding it in the .biom file
 
