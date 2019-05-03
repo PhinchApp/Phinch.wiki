@@ -1,5 +1,5 @@
-![Phinch Logo](https://github.com/PhinchApp/Phinch/tree/master/app/images/phinch-dark.svg)
-![Phinch Stacked Bar](https://github.com/PhinchApp/Phinch/tree/master/app/images/phinch-stackedbar.png)
+![](https://github.com/PhinchApp/Phinch/tree/master/app/images/phinch-dark.svg)
+![](https://github.com/PhinchApp/Phinch/tree/master/app/images/phinch-stackedbar.png)
 
 Phinch is an open-source framework for conducting novel, exploratory analyses of biological datasets, funded by a grant from the Alfred P. Sloan foundation. This project represents an interdisciplinary collaboration between [Pitch Interactive](https://pitchinteractive.com/) and the [Bik Lab at UC Riverside](https://www.biklab.org). Whether it's genes, proteins, or microbial species, Phinch provides an interactive visualization tool that allows users to explore and manipulate large -Omics datasets.
 
