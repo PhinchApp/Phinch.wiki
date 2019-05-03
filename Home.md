@@ -15,6 +15,7 @@ Phinch 2.0 is a standalone desktop App compatible with Mac OS X, Windows, and Li
 
 * [Phinch 2.0 Slack Channel](https://phinch.slack.com/) - Community Discussion and Troubleshooting
 * [Phinch 2.0 homepage](http://phinch.org/) - Download links for App and Flagship Datasets
+* [Bug Reports](https://github.com/PhinchApp/Phinch/issues) - please report all bugs and software errors on our GitHub issue tracker
 * [Developer Info and Release Notes](https://github.com/PhinchApp/Phinch)
 
 ## Cite Phinch
