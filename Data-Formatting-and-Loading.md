@@ -12,7 +12,7 @@ To prepare your files for visualization, follow these steps:
 
 ### Step 1: Prepare a QIIME-style mapping file for sample metadata
 
-Sample metadata is defined as any descriptive information about your biological samples or the environment where they were collected; you should include any type of metadata that may be useful for interpreting and analyzing patterns in your data. Some common types of sample metadata include geographic coordinates (latitude/longitude), collection date, state/country, sampling matrix (water, air, soil, sediment), etc. Mapping files can contain as much or as little sample metadata as is useful or necessary. For example, sample metadata for a human microbiome study might also include information about patient gender, body site where samples were collected, or patient age. Mapping files should be prepared according to these QIIME guidelines: http://qiime.org/documentation/file_formats.html
+Sample metadata is defined as any descriptive information about your biological samples or the environment where they were collected; you should include any type of metadata that may be useful for interpreting and analyzing patterns in your data. Some common types of sample metadata include geographic coordinates (latitude/longitude), collection date, state/country, sampling matrix (water, air, soil, sediment), etc. Mapping files can contain as much or as little sample metadata as is useful or necessary. For example, sample metadata for a human microbiome study might also include information about patient sex, body site where samples were collected, or patient age. Mapping files should be prepared according to QIIME formatting conventions; we recommend the Keeimei plugin for Google Sheets to check and validate your mapping file headers and values: https://keemei.qiime2.org/
 
 To label your samples in Phinch and export graphics with human-readable IDs, **include a column in your metadata mapping file with the header labelled as phinchID** (these entries can be the same or different as the first SampleID column). The phinchID values will be pulled through into the visualizations to populate graph axes. If this column is not included, an arbitrary numerical ID will be assigned to each sample. For optimal visualization, phinchIDs should be no longer than 15 characters.
 
@@ -34,13 +34,30 @@ This date format lists the year, month, and day, followed by a 24hr timestamp wi
 
 Similarly, any geographic coordinates or GPS data must be entered as [decimal degrees](http://en.wikipedia.org/wiki/Decimal_degrees) (the format used by GoogleMaps, e.g. -90.017926). We recommend using separate columns labeled “Latitude” and “Longitude” in your original sample metadata mapping file, to ensure that GPS metadata is correctly detected. <br>
 
+For units of measurement: Include a space between the measurement value and unit, e.g. **2421 m**, instead of 2421 or 2421m<br>
+
+For columns or fields with missing metadata:  Enter **'no_data'** if there is no measurement available for a given sample (for example, columns listing temperature, pH, or other chemical measurements where a given value was not recorded for some samples). We do not recommend leaving a blank space, since this may lead to improper importing and formatting of metadata values. <br>
+
 ---
 
 ### Step 2: Prepare biological matrix data as a .biom file 
 
-BIOM files are now the default output for rRNA amplicon workflows ([OTU picking](http://qiime.org/tutorials/otu_picking.html)) and [analysis of shotgun metagnome data](http://qiime.org/tutorials/otu_picking.html) in the [QIIME software package](http://qiime.org). Users wanting to visualize other data types should [follow these file conversion instructions](#conversion)
+BIOM files are now the default output for metabarcoding (rRNA amplicons and other marker loci) and the analysis of shotgun metagnome data in the [QIIME software package](https://qiime2.org/). Users wanting to visualize other data types, or convert files prepared outside the QIIME pipeline, should [follow these file conversion instructions](#conversion)
 
-In QIIME (version 1.7 or later), users can prepare a .biom file for visualization by executing the following commands.
+### Formatting BIOM files in QIIME2:
+
+Follow the commands and instructions listed on the BIOM website to prepare your files or convert from other formats: http://biom-format.org/documentation/adding_metadata.html
+
+The basic command to add sample metadata to a BIOM table in QIIME2 is as follows: 
+ `biom add-metadata -i otu_table_w_tax.biom -o table_with_sample_metadata.biom -m sample_metadata.txt`
+
+**Note: You MUST have taxonomy or ontology information ("observation metadata") embedded in your BIOM table in addition to sample metadata.** If you do not already have this information embedded in the BIOM file you can add it along with sample metadata using the following command:
+
+`biom add-metadata -i otu_table.biom -o table_with_metadata.biom --observation-metadata-fp taxonomy_mapping.txt --sample-metadata-fp sample_metadata.txt`
+
+#### Formatting BIOM files in QIIME1:
+
+In QIIME1 (version 1.7 or later), users can prepare a .biom file for visualization by executing the following commands.
 
 **First, construct an OTU table:**
 
@@ -63,12 +80,11 @@ In QIIME version 1.7 or below, you can add metadata with the following command:
 Where your input file (-i) is your .biom file from the previous step, and your mapping file (-m) is the tab-delimited mapping file that you prepared in Step 1 ([formatted according to QIIME instructions]( http://qiime.org/documentation/file_formats.html)).
 
 ---
-### Step 3: Upload .biom file with embedded observation/sample data to [http://phinch.org](http://phinch.org)
+### Step 3: Download the Phinch 2.0 app and load in your BIOM file with embedded observation/sample data.
 
-For best results, we recommend using Phinch in the [Google Chrome browser](https://www.google.com/intl/en-US/chrome/browser/).
-
+The Phinch 2.0 app will check that your file and its associated metadata are formatted correctly, and if everything looks OK you will see a message saying **"File Validates: YES"** and the app will then allow you to proceed forward to the filter data and visualization screens. 
 ---
 
 ### <a name="conversion"></a>File Conversion Instructions
 
-If you want to visualize biological data currently formatted as a tab-delimited text file (e.g. the style of OTU tables produced by older versions of QIIME, or any other type of genomic/morphological data that can be represented in matrix format, [please refer to this BIOM documentation for conversion instructions](http://biom-format.org/documentation/biom_conversion.html). Phinch currently supports only "sparse" BIOM formats ("dense" files are much larger in size and will not load properly in the current visualization framework). Full documentation for the BIOM file format can be found at http://biom-format.org
+If you want to visualize biological data currently formatted as a tab-delimited text file (e.g. the style of OTU tables produced by older versions of QIIME, or any other type of genomic/morphological data that can be represented in matrix format, [please refer to this BIOM documentation for conversion instructions](http://biom-format.org/documentation/biom_conversion.html). Phinch will accept BIOM v1.0 files (plain text JSON format) as well as BIOM v2.0 files (binary HDF5 format). Full documentation for the BIOM file format can be found at http://biom-format.org
