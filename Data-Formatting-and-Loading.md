@@ -44,16 +44,18 @@ For columns or fields with missing metadata:  Enter **'no_data'** if there is no
 
 BIOM files are now the default output for metabarcoding (rRNA amplicons and other marker loci) and the analysis of shotgun metagnome data in the [QIIME software package](https://qiime2.org/). Users wanting to visualize other data types, or convert files prepared outside the QIIME pipeline, should [follow these file conversion instructions](#conversion)
 
-### Formatting BIOM files in QIIME2:
+#### Formatting BIOM files in QIIME2:
 
 Follow the commands and instructions listed on the BIOM website to prepare your files or convert from other formats: http://biom-format.org/documentation/adding_metadata.html
 
 The basic command to add sample metadata to a BIOM table in QIIME2 is as follows: 
+
     biom add-metadata -i otu_table_w_tax.biom -o table_with_sample_metadata.biom -m sample_metadata.txt
 
 **Note: You MUST have taxonomy or ontology information ("observation metadata") embedded in your BIOM table in addition to sample metadata.** If you do not already have this information embedded in the BIOM file you can add it along with sample metadata using the following command:
 
     biom add-metadata -i otu_table.biom -o table_with_metadata.biom --observation-metadata-fp taxonomy_mapping.txt --sample-metadata-fp sample_metadata.txt
+
 
 #### Formatting BIOM files in QIIME1:
 
@@ -82,7 +84,10 @@ Where your input file (-i) is your .biom file from the previous step, and your m
 ---
 ### Step 3: Download the Phinch 2.0 app and load in your BIOM file with embedded observation/sample data.
 
+
 The Phinch 2.0 app will check that your file and its associated metadata are formatted correctly, and if everything looks OK you will see a message saying **"File Validates: YES"** and the app will then allow you to proceed forward to the filter data and visualization screens. 
+
+
 ---
 
 ### <a name="conversion"></a>File Conversion Instructions
