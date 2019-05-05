@@ -49,11 +49,11 @@ BIOM files are now the default output for metabarcoding (rRNA amplicons and othe
 Follow the commands and instructions listed on the BIOM website to prepare your files or convert from other formats: http://biom-format.org/documentation/adding_metadata.html
 
 The basic command to add sample metadata to a BIOM table in QIIME2 is as follows: 
- `biom add-metadata -i otu_table_w_tax.biom -o table_with_sample_metadata.biom -m sample_metadata.txt`
+    biom add-metadata -i otu_table_w_tax.biom -o table_with_sample_metadata.biom -m sample_metadata.txt
 
 **Note: You MUST have taxonomy or ontology information ("observation metadata") embedded in your BIOM table in addition to sample metadata.** If you do not already have this information embedded in the BIOM file you can add it along with sample metadata using the following command:
 
-`biom add-metadata -i otu_table.biom -o table_with_metadata.biom --observation-metadata-fp taxonomy_mapping.txt --sample-metadata-fp sample_metadata.txt`
+    biom add-metadata -i otu_table.biom -o table_with_metadata.biom --observation-metadata-fp taxonomy_mapping.txt --sample-metadata-fp sample_metadata.txt
 
 #### Formatting BIOM files in QIIME1:
 
